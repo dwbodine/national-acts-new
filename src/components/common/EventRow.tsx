@@ -110,7 +110,7 @@ export default function EventRow(props: EventRowProps) {
         width: '100px',
     };
 
-    const key = eventRow?.externalEventId ?? 0;
+    const key = eventRow?.eventId ?? 0;
 
     const rowClassName = props.DarkMode ? 'event-row-dark' : 'event-row';
     const calClassName = props.DarkMode ? 'event-row-calendar-dark' : 'event-row-calendar';

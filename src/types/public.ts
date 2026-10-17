@@ -51,8 +51,11 @@ export interface Venue {
 }
 
 export interface VipEvent {
-  externalEventId: number;
-  ticketSocketEventId?: number;
+  eventId: number;
+  ticketPartnerEventId?: number;
+  ticketPartnerId?: number;
+  originalEventId?: number;
+  venueId?: number;
   title: string;
   venue?: Venue;
   eventDate: string;

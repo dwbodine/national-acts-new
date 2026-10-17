@@ -134,7 +134,7 @@ export default function Events(props: PageProps) {
     const filteredEvents: VipEvent[] = filterEvents(visibleEvents);
     const eventRows: JSX.Element[] = [];
     for (const evt of filteredEvents) {
-        eventRows.push(<EventRowV2 key={evt.externalEventId} Event={evt} OpenUrl={openUrl} DarkMode={true} SellerType={evt.sellerType} />);
+        eventRows.push(<EventRowV2 key={evt.eventId} Event={evt} OpenUrl={openUrl} DarkMode={true} SellerType={evt.sellerType} />);
     }
 
     return (

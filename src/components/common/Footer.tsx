@@ -1,6 +1,6 @@
 "use client";
 
-import { faFacebook, faInstagram } from '@fortawesome/free-brands-svg-icons';
+import { faFacebook, faInstagram, faLinkedin } from '@fortawesome/free-brands-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -55,6 +55,11 @@ const socialLinks: SocialLink[] = [
     ariaLabel: 'Instagram',
     href: 'https://www.instagram.com/nationalactsvip',
     icon: faInstagram,
+  },
+  {
+    ariaLabel: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/national-acts-vip',
+    icon: faLinkedin,
   },
 ];
 

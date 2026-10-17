@@ -34,7 +34,7 @@ export default function ArtistsEventsControl(props: ArtistPageProps) {
   for (const evt of events) {
     eventRows.push(
       <EventRow
-        key={evt.externalEventId}
+        key={evt.eventId}
         Event={evt}
         OpenUrl={openUrl}
         SellerType={SellerType.Artist}
