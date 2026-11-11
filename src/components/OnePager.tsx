@@ -228,7 +228,7 @@ export default function OnePager(props: PageProps) {
           <article>
             <h3>Built for Scale &amp; Conversion</h3>
             <p>
-              Bundled offers operate within Ticketmaster&amp;s commercial framework and
+              Bundled offers operate within Ticketmaster&apos;s commercial framework and
               consistently outperform standalone VIP sales, leveraging platform reach and
               built-in demand.
             </p>
