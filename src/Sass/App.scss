@@ -102,31 +102,19 @@ button:disabled:hover {
   padding: 0;
 }
 
-.redirect-modal {
+.redirect-modal, .redirect-modal-vip {
   width: min(720px, calc(100vw - 2rem));
   max-width: none;
 }
 
-.redirect-modal .modal-body {
+.redirect-modal .modal-body, .redirect-modal-vip .modal-body {
   padding: 0;
 }
 
-.redirect-modal .redirect-box {
+.redirect-modal .redirect-box, .redirect-modal-vip .redirect-box {
   width: 100% !important;
-  min-height: 125px;
   position: static;
   text-align: center;
-}
-
-.redirect-modal .redirect-box div {
-  padding: 0 1.5rem;
-  text-align: center;
-  white-space: normal;
-}
-
-.redirect-box {
-  height: 125px;
-  width: 30% !important;
   margin: 0;
   padding: 0;
   background-color: v.$redirect-box-background-color;
@@ -136,14 +124,61 @@ button:disabled:hover {
   justify-content: center;
 }
 
-.redirect-box div {
+.redirect-modal .redirect-box {
+  min-height: 125px;
+  height: 125px;
+}
+
+.redirect-modal-vip .redirect-box {
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  top: 0;
+  min-height: 250px;
+  height: auto;
+}
+
+.redirect-modal .redirect-box div, .redirect-modal-vip .redirect-box div {
   margin: auto;
-  padding: 0;
+  padding: 0 1.5rem;
+  text-align: center;
+  white-space: normal;
   font-size: 20px;
   font-weight: bold;
   text-transform: uppercase;
   display: block;
-  white-space: nowrap;
+}
+
+.redirect-modal-vip .redirect-box .redirect-box__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.redirect-box__button {
+  min-width: 100px;
+  min-height: 44px;
+  padding: 0.625rem 1.5rem;
+  border: 2px solid #d90617;
+  border-radius: 6px;
+  background-color: #d90617;
+  color: #fff;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #b80514;
+    border-color: #b80514;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 3px;
+  }
 }
 
 .coming-soon {

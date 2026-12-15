@@ -73,39 +73,3 @@
   margin: 50px auto;
   min-height: 100vh;
 }
-
-.redirect-box-container {
-  padding: 0;
-}
-
-.redirect-box {
-  height: 125px;
-  margin: 0;
-  padding: 0;
-  background-color: v.$redirect-box-background-color;
-  outline: 2px solid v.$redirect-box-border-color;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.redirect-box div {
-  margin: auto;
-  padding: 0;
-  font-size: 20px;
-  font-weight: bold;
-  text-transform: uppercase;
-}
-
-@media (max-width: 974px) {
-  .redirect-box {
-    width: auto;
-    text-align: center;
-  }
-}
-
-@media (max-width: 524px) {
-  .redirect-box div {
-    top: unset;
-  }
-}

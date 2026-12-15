@@ -82,6 +82,8 @@ export interface VipEvent {
   meetAndGreetTime?: string;
   isSoldOut?: boolean;
   eventNote?: string;
+  disableVipConfirm?: boolean;
+  vipConfirmText?: string;
 }
 
 export interface SiteSetting {

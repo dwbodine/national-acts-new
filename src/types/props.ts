@@ -62,4 +62,9 @@ export interface EventRowProps {
   DarkMode?: boolean;
   SellerType?: SellerType;
   OpenUrl?: (url: string) => void;
+  OpenVipUrl?: (
+    url: string,
+    confirmDisabled: boolean,
+    confirmTextOverride: string | undefined,
+  ) => void;
 }

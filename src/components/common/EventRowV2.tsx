@@ -32,6 +32,7 @@ const getVenueAddress = (eventRow: EventRowProps["Event"]): string => {
 export default function EventRowV2(props: EventRowProps) {
   const eventRow = props.Event;
   const onOpenUrl = props.OpenUrl;
+  const onOpenVipUrl = props.OpenVipUrl;
   const isVenue = props.SellerType === SellerType.Venue;
 
   const openUrl = (
@@ -46,6 +47,23 @@ export default function EventRowV2(props: EventRowProps) {
     }
     if (onOpenUrl) {
       onOpenUrl(url);
+    }
+  };
+
+  const openVipUrl = (
+    e: MouseEvent<HTMLAnchorElement>,
+    url: string | undefined,
+    isDisabled: boolean,
+    confirmDisabled: boolean,
+    confirmTextOverride: string | undefined
+  ) => {
+    e.preventDefault();
+    if (!url || isDisabled) {
+      e.stopPropagation();
+      return;
+    }
+    if (onOpenVipUrl) {
+      onOpenVipUrl(url, !confirmDisabled, confirmTextOverride);
     }
   };
 
@@ -86,6 +104,8 @@ export default function EventRowV2(props: EventRowProps) {
   const noteText = eventRow?.eventNote;
   const thumbnail = getEventThumbnail(eventRow?.thumbnail, eventRow?.externalThumbnail);
   const venueAddress = getVenueAddress(eventRow);
+  const vipConfirmDisabled = eventRow?.disableVipConfirm ?? false;
+  const vipConfirmTextOverride = eventRow?.vipConfirmText || undefined;  
 
   return (
     <article className="event-row-v2" hidden={!eventRow}>
@@ -127,7 +147,7 @@ export default function EventRowV2(props: EventRowProps) {
           <a
             className={`event-row-v2__button event-row-v2__button--vip${vipUnavailable ? " event-row-v2__button--disabled" : ""}`}
             href={vipUrl || "#"}
-            onClick={(e) => openUrl(e, vipUrl, vipDisabled)}
+            onClick={(e) => openVipUrl(e, vipUrl, vipDisabled, vipConfirmDisabled, vipConfirmTextOverride)}
           >
             {vipText}
           </a>
