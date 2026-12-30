@@ -3,17 +3,27 @@ import { SellerType, VipEvent } from '@/types/public';
 import { ArtistPageProps } from '@/types/props';
 import EventRow from '../common/EventRow';
 import { JSX } from 'react/jsx-runtime';
+import VipConfirmationModal from '../common/VipConfirmationModal';
 import { useState } from 'react';
+import { useWindowSize } from '@/hooks/useWindowSize';
+
 
 export default function ArtistsEventsControl(props: ArtistPageProps) {
   const { page } = props;
-
+  const windowSize = useWindowSize();
   const [show, setShow] = useState<boolean>(false);
+  const [showVip, setShowVip] = useState<boolean>(false);
+  const [vipConfirmText, setVipConfirmText] = useState<string | undefined>(undefined);
+  const [vipUrl, setVipUrl] = useState<string>('');
+
 
   const internalDomain = `${process.env.NEXT_PUBLIC_DOMAIN}`;
 
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
+
+  const handleCloseVip = () => setShowVip(false);
+  const handleShowVip = () => setShowVip(true);
 
   const openUrl = (url: string) => {
     const isInternal = url.indexOf(internalDomain) > 0;
@@ -28,6 +38,22 @@ export default function ArtistsEventsControl(props: ArtistPageProps) {
     }
   };
 
+  const openVipUrl = (
+    url: string,
+    showVipModal: boolean,
+    confirmTextOverride: string | undefined,
+  ) => {
+    if (showVipModal) {
+      setVipConfirmText(confirmTextOverride);
+      setVipUrl(url);
+      handleShowVip();
+    } else if (windowSize.isMobile) {
+      window.location.href = url;
+    } else {
+      window.open(url);
+    }
+  };
+
   const events: VipEvent[] = page?.events ?? [];
 
   const eventRows: JSX.Element[] = [];
@@ -37,6 +63,7 @@ export default function ArtistsEventsControl(props: ArtistPageProps) {
         key={evt.eventId}
         Event={evt}
         OpenUrl={openUrl}
+        OpenVipUrl={openVipUrl}
         SellerType={SellerType.Artist}
       />,
     );
@@ -69,6 +96,14 @@ export default function ArtistsEventsControl(props: ArtistPageProps) {
               </div>
             </Modal.Body>
           </Modal>
+
+          <VipConfirmationModal
+            show={showVip}
+            onHide={handleCloseVip}
+            vipConfirmText={vipConfirmText}
+            url={vipUrl}
+            isMobile={windowSize.isMobile}
+          />
         </Col>
       </Row>
     </Container>

@@ -39,6 +39,7 @@ export default function VenueEventsControl(props: PageProps) {
         key={evt.eventId}
         Event={evt}
         OpenUrl={openUrl}
+        OpenVipUrl={openUrl}
         SellerType={SellerType.Venue}
       />,
     );
