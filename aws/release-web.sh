@@ -36,6 +36,21 @@ compose pull nationalactswww
 printf 'deploying\n' > "$release_dir/status"
 compose up -d --no-deps --no-build nationalactswww
 
+# Recover API routing before checking the website, which depends on the API.
+printf 'checking-api\n' > "$release_dir/status"
+if ! curl --fail --silent --show-error --output /dev/null --max-time 5 https://api.nationalactsvip.com/; then
+  echo 'API check failed; restarting Traefik and checking again.'
+  printf 'restarting-traefik\n' > "$release_dir/status"
+  docker compose -f docker-compose.yml restart traefik
+  sleep 5
+  if ! curl --fail --silent --show-error --output /dev/null --max-time 5 https://api.nationalactsvip.com/; then
+    printf 'api-check-failed\n' > "$release_dir/status"
+    echo 'API check failed after restarting Traefik.' >&2
+    exit 1
+  fi
+fi
+printf 'checking-website\n' > "$release_dir/status"
+
 # Exercise HTTP in the new container without depending on curl or a host port.
 for attempt in $(seq 1 30); do
   if compose exec -T nationalactswww node -e '

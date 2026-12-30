@@ -127,7 +127,7 @@ and [SSM Run Command](https://docs.aws.amazon.com/systems-manager/latest/usergui
 - SSM Agent must be running, with access to the SSM endpoints and an instance
   role granting `AmazonSSMManagedInstanceCore` and ECR pull access to the Website
   repository. This is the same EC2 access pattern as the API workflow.
-- The deployment user needs Bash, AWS CLI, Docker Compose v2, `flock`, Docker
+- The deployment user needs Bash, AWS CLI, Docker Compose v2, `flock`, `curl`, Docker
   access, and write access to `.releases` in the existing Compose directory.
   It must be available through `sudo -H -u USER -- bash -lc`. Shell startup files
   must not replace the instance role with expired AWS credentials.
@@ -152,10 +152,21 @@ configuration, avoiding changes to the operator's credential helpers.
 The remote script shares `.releases/deploy.lock` with the API tooling if both
 use the same Compose directory. It pulls the new image before replacing only
 `nationalactswww` with `up -d --no-deps --no-build`. It preserves the production
-Compose file, volumes, and other services. It then checks HTTP `/` inside the
-new container using Node's fetch, retrying for approximately 3.5 minutes.
-This verifies local HTTP readiness; it does not test external routing, login,
-or API connectivity. Container replacement can briefly interrupt the website.
+Compose file, volumes, and other services. Before checking website readiness,
+the host checks `https://api.nationalactsvip.com/`
+with a five-second total timeout. Network errors, timeouts, and HTTP 4xx/5xx
+responses trigger `docker compose -f docker-compose.yml restart traefik` once.
+The script waits five seconds for Traefik to start, then repeats the same check.
+If the restart or second check fails, the deployment fails; a failed second check
+records `api-check-failed` in the release status. The successful Compose override
+is saved only after both API and website readiness pass. Once the API responds,
+the script checks HTTP `/` inside the new website container using Node's fetch,
+retrying for approximately 3.5 minutes. This order allows API routing to recover
+even when the website cannot respond without the API. The production Compose file must define
+the `traefik` service, and the deployment user must be able to restart it.
+Restarting Traefik can briefly interrupt traffic to all services it routes.
+These checks do not test login or application API calls. Container replacement
+can briefly interrupt the website.
 
 Each attempt has a `.releases/web-TIMESTAMP-DIGEST/` directory with its image,
 status, Compose image override, and previous image override when an existing
