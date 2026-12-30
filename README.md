@@ -8,3 +8,5 @@ Interesting points:
 - all data served from api.nationalactsvip.com
 - uses a dynamic page router coupled with a routing component at common/PageLoader.tsx which uses API queries to determine what content to display (in this way we can maintain static URL's for clients, eg: https://nationalactsvip.com/winger)
 - some limited use of Redux to allow for certain things to be cached
+
+Deployment setup and release instructions: [GitHub Actions deployment](docs/github-actions-deployment.md).
